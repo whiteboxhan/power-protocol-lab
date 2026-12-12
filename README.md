@@ -14,7 +14,7 @@
 |---|---|---|
 | Modbus RTU/TCP（含 SunSpec） | 逆变器、储能 PCS、BMS、电表、气象站 | 🚧 进行中 |
 | IEC 60870-5-104 / 101 | 场站与调度主站通信 | 🚧 进行中 |
-| IEC 61850（DL/T 860）MMS/GOOSE/SV | 智能变电站、升压站 | ⏳ 计划中 |
+| IEC 61850（DL/T 860）MMS/GOOSE/SV | 智能变电站、升压站 | 🚧 进行中 |
 | DL/T 645 | 国内电能表 | ⏳ 计划中 |
 | CAN / CANopen | 储能 BMS、充电模块 | ⏳ 计划中 |
 | MQTT | 云平台、物联网网关 | ⏳ 计划中 |
@@ -62,6 +62,6 @@ python3 -m modbus.client
 docs/       协议全景与学习顺序
 modbus/     Modbus RTU/TCP 解析与模拟器
 iec104/     IEC 60870-5-104 解析与子站模拟器
-iec61850/   IEC 61850（计划中）
+iec61850/   IEC 61850 GOOSE 解析与模拟
 tests/      单元测试
 ```
