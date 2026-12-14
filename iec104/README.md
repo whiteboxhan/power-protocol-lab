@@ -1,6 +1,6 @@
 # IEC 60870-5-104 学习笔记
 
-> 📊 [图解版（配具体报文）](diagrams.md) · 🔬 [原理深挖：序号与窗口](principles.md)
+> 📊 [图解版（配具体报文）](diagrams.md) · 🔬 [原理深挖：序号与窗口](principles.md) · 🚀 [进阶扩展](advanced.md)（遥测编码/累计量/COT/双机热备）
 
 ## 用在哪
 

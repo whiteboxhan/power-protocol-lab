@@ -104,5 +104,30 @@ class TestTcpEndToEnd(unittest.TestCase):
         server.close()
 
 
+class TestAdvancedGoldenFrames(unittest.TestCase):
+    """advanced.md 中的具体报文。"""
+    def _frame(self, type_id, cot, ioa, payload):
+        obj = ioa.to_bytes(3, "little") + payload
+        return frames.build_i_frame(0, 0, frames.build_asdu(type_id, cot, 1, obj))
+
+    def test_normalized_half(self):
+        f = self._frame(9, 3, 0x4002, (16384).to_bytes(2, "little") + b"\x00")
+        self.assertEqual(f, hx("68 10 00 00 00 00 09 01 03 00 01 00 02 40 00 00 40 00"))
+
+    def test_scaled_negative(self):
+        f = self._frame(11, 3, 0x4003, (-250).to_bytes(2, "little", signed=True) + b"\x00")
+        self.assertEqual(f, hx("68 10 00 00 00 00 0B 01 03 00 01 00 03 40 00 06 FF 00"))
+
+    def test_integrated_total(self):
+        f = self._frame(15, 3, 0x6001, (123456).to_bytes(4, "little") + b"\x00")
+        self.assertEqual(f, hx("68 12 00 00 00 00 0F 01 03 00 01 00 01 60 00 40 E2 01 00 00"))
+
+    def test_double_point_and_command(self):
+        self.assertEqual(self._frame(3, 3, 0x0001, b"\x02"),
+                         hx("68 0E 00 00 00 00 03 01 03 00 01 00 01 00 00 02"))
+        self.assertEqual(self._frame(46, 6, 0x0005, b"\x82"),
+                         hx("68 0E 00 00 00 00 2E 01 06 00 01 00 05 00 00 82"))
+
+
 if __name__ == "__main__":
     unittest.main()
