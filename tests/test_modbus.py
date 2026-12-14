@@ -72,5 +72,18 @@ class TestTcpEndToEnd(unittest.TestCase):
         server.close()
 
 
+class TestExceptionGoldenFrame(unittest.TestCase):
+    def test_illegal_address_golden(self):
+        # 读不存在的寄存器 0x2710 -> 异常帧 01 83 02 C0 F1
+        request = frames.build_rtu_frame(
+            1, frames.pdu_read_registers(0x03, 0x2710, 2))
+        self.assertEqual(request.hex().upper(), "010327100002CF7A")
+        response = frames.build_rtu_frame(1, frames.pdu_exception(0x03, 0x02))
+        self.assertEqual(response.hex().upper(), "018302C0F1")
+        slave, pdu = frames.parse_rtu_frame(response)
+        self.assertEqual(slave, 1)
+        self.assertEqual(pdu, bytes([0x83, 0x02]))
+
+
 if __name__ == "__main__":
     unittest.main()

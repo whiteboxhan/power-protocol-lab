@@ -1,6 +1,6 @@
 # Modbus 学习笔记
 
-> 📊 [图解版](diagrams.md)（六张图看懂原理） · 🔬 [原理深挖](principles.md)（电气层/帧设计/数据模型三层）
+> 📊 [图解版](diagrams.md)（六张图看懂原理） · 🔬 [原理深挖](principles.md)（电气层/帧设计/数据模型三层） · 🚀 [进阶扩展](advanced.md)（异常码/RS485组网/SunSpec/网关坑）
 
 ## 用在哪
 
