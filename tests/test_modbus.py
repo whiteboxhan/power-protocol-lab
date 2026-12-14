@@ -85,5 +85,23 @@ class TestExceptionGoldenFrame(unittest.TestCase):
         self.assertEqual(pdu, bytes([0x83, 0x02]))
 
 
+class TestAdvancedGoldenFrames(unittest.TestCase):
+    def test_coil_on_is_ff00(self):
+        frame = frames.build_rtu_frame(1, bytes([5, 0, 3, 0xFF, 0x00]))
+        self.assertEqual(frame.hex().upper(), "01050003FF007C3A")
+
+    def test_write_float95_abcd(self):
+        frame = frames.build_rtu_frame(1, frames.pdu_write_multiple(10, [0x42BE, 0x0000]))
+        self.assertEqual(frame.hex().upper(), "0110000A00020442BE0000078C")
+
+    def test_broadcast_write(self):
+        frame = frames.build_rtu_frame(0, frames.pdu_write_single(5, 60))
+        self.assertEqual(frame.hex().upper(), "00060005003C980B")
+
+    def test_mbap_header(self):
+        frame = frames.build_tcp_frame(1, 1, frames.pdu_read_registers(3, 0, 2))
+        self.assertEqual(frame.hex().upper(), "000100000006010300000002")
+
+
 if __name__ == "__main__":
     unittest.main()
